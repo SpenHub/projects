@@ -20,6 +20,8 @@ HTTP (stdlib ThreadingHTTPServer):
   GET /api/storage/media     /data grouped into movies, shows, ... with *arr tags (media map)
   GET /api/docker            containers with live stats, health, uptime history, recent events
   POST /api/docker/NAME/restart   stop + start a container (guarded; needs DOCKER_KEY_FILE)
+  GET /downloads             the downloads page (static/downloads.html)
+  GET /api/downloads         SABnzbd queue, history and speed trace, labelled from the Radarr/Sonarr queues
   GET /api/arr/library       Radarr movies + Sonarr series with sizes
   GET /api/whoami            whether this client may make changes
   POST /api/storage/scan     start a full rescan                       (guarded)
@@ -45,6 +47,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import arr as arrmod
 import auth
 import docker_mon
+import sab as sabmod
 import storage
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
@@ -725,6 +728,7 @@ stats = docker_mon.StatsStream(API_URL, lambda: API_KEY)
 tracker = None
 scanner = storage.Scanner(SCAN_HOST_ROOT, SCAN_DISPLAY_ROOT, DATA_DIR)
 arr = arrmod.Arr(ARR_CONFIG)
+sab = sabmod.Sab(ARR_CONFIG, arr)
 guard = auth.Guard(TRUSTED_NETS, CF_ACCESS_TEAM, CF_ACCESS_AUD)
 
 
@@ -880,6 +884,8 @@ STATIC_FILES = {
     "/storage.js": ("storage.js", "text/javascript; charset=utf-8"),
     "/docker": ("docker.html", "text/html; charset=utf-8"),
     "/docker.js": ("docker.js", "text/javascript; charset=utf-8"),
+    "/downloads": ("downloads.html", "text/html; charset=utf-8"),
+    "/downloads.js": ("downloads.js", "text/javascript; charset=utf-8"),
 }
 RESTART_RE = re.compile(r"/api/docker/([A-Za-z0-9_.-]{1,128})/restart")
 ACTION_RE = re.compile(r"/api/arr/(radarr)/movie/(\d+)/delete|/api/arr/(sonarr)/series/(\d+)/delete")
@@ -943,6 +949,8 @@ class Handler(BaseHTTPRequestHandler):
                     self.send_json(view)
             elif url.path == "/api/docker":
                 self.send_json(docker_payload())
+            elif url.path == "/api/downloads":
+                self.send_json(sab.payload())
             elif url.path == "/api/arr/library":
                 self.send_json(arr.library(force=q.get("refresh") == ["1"]))
             elif url.path == "/api/whoami":
@@ -1047,7 +1055,7 @@ def main():
     db_init()
     global tracker
     tracker = docker_mon.Tracker(db_query, db_write)
-    for target in (fast_loop, slow_loop, sizes_loop, gpu_loop, net_loop, storage_loop, stats.run, stats.sampler):
+    for target in (fast_loop, slow_loop, sizes_loop, gpu_loop, net_loop, storage_loop, stats.run, stats.sampler, sab.run):
         threading.Thread(target=target, name=target.__name__, daemon=True).start()
     server = ThreadingHTTPServer(("0.0.0.0", PORT), Handler)
     server.daemon_threads = True

@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>girthy downloads</title>
+<meta name="theme-color" content="#000000">
+<link rel="preload" href="fonts/atkinson-hyperlegible-next-regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/ibm-plex-mono-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<style>
+.toolbar { display: flex; align-items: center; gap: 10px 14px; margin: 18px 0 14px; flex-wrap: wrap; }
+.toolbar .spacer { flex: 1; }
+.updated { color: var(--muted); font-size: 12.5px; display: inline-flex; gap: 8px; align-items: center; }
+.search { background: #000; color: var(--ink); border: 1px solid var(--border); border-radius: 7px; padding: 6px 10px;
+  font: 500 13px var(--mono); min-width: 180px; flex: 1; max-width: 300px; }
+.search:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 25%, transparent); }
+.search::placeholder { color: var(--muted); }
+
+.speed-chart { position: relative; height: 170px; }
+.speed-chart svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.speed-chart path.area { fill: color-mix(in srgb, var(--accent) 16%, transparent); stroke: none; }
+.speed-chart path.line { fill: none; stroke: var(--accent); stroke-width: 2; stroke-linejoin: round; filter: drop-shadow(0 0 3px var(--glow)); }
+.speed-chart line.limit { stroke: var(--warn); stroke-width: 1; stroke-dasharray: 4 4; }
+.speed-chart text.limit-l { fill: var(--warn); font-size: 10.5px; font-family: var(--mono); }
+
+#qtable td, #htable td { vertical-align: middle; }
+.dl-name { display: flex; flex-direction: column; min-width: 0; max-width: 520px; white-space: normal; }
+.dl-name strong { color: var(--ink); font-weight: 700; display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+.dl-name .ep { color: var(--ink2); font-size: 12.5px; }
+.dl-name small { color: var(--muted); font-size: 11.5px; font-family: var(--mono); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.badge { font-size: 10.5px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; border: 1px solid var(--border); color: var(--muted);
+  border-radius: 999px; padding: 0 6px; white-space: nowrap; }
+.badge.radarr { border-color: var(--warn); color: var(--warn); }
+.badge.sonarr { border-color: var(--accent-2); color: var(--accent-2); }
+.prog { display: flex; flex-direction: column; gap: 4px; min-width: 170px; }
+.prog .meter { width: 100%; }
+.prog small { font-family: var(--mono); font-size: 11.5px; color: var(--ink2); display: flex; justify-content: space-between; gap: 8px; }
+.prog small b { color: var(--ink); font-weight: 600; }
+.issue { display: grid; gap: 2px; padding: 8px 0; border-bottom: 1px solid var(--grid); font-size: 13px; }
+.issue:last-child { border-bottom: 0; }
+.issue .t { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; color: var(--ink); font-weight: 700; }
+.issue ul { margin: 2px 0 0 22px; padding: 0; color: var(--ink2); font-size: 12.5px; }
+.fail { color: var(--crit); font-size: 11.5px; display: block; white-space: normal; max-width: 520px; }
+@media (max-width: 700px) { .hide-sm { display: none; } .dl-name { max-width: 64vw; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="brand">
+      <h1>girthy</h1>
+      <div class="sub">Downloads · SABnzbd queue &amp; history</div>
+    </div>
+    <div class="top-right">
+      <nav class="tabs" aria-label="Pages"><a href="./">Home</a><a href="storage">Storage</a><a href="docker">Docker</a><a href="downloads" aria-current="page">Downloads</a></nav>
+      <div class="theme-picker" role="group" aria-label="Accent color">
+        <span class="theme-picker-label">Accent</span>
+        <div class="swatches" id="swatches"></div>
+      </div>
+    </div>
+  </header>
+
+  <div class="toolbar">
+    <input class="search" id="filter" type="search" placeholder="Filter downloads" aria-label="Filter downloads">
+    <span class="spacer"></span>
+    <span class="updated" id="updated"></span>
+  </div>
+
+  <div class="notices" id="notices"></div>
+  <section class="tiles" id="tiles" aria-label="Summary"></section>
+
+  <main class="grid">
+    <article class="card wide">
+      <div class="card-head"><h2>Speed</h2><span class="meta" id="speed-meta">last hour</span></div>
+      <div class="speed-chart" id="speed"></div>
+    </article>
+
+    <article class="card wide" id="issues-card" hidden>
+      <div class="card-head"><h2>Needs attention</h2><span class="meta">Radarr / Sonarr couldn't import these</span></div>
+      <div id="issues"></div>
+    </article>
+
+    <article class="card wide">
+      <div class="card-head"><h2>Queue</h2><span class="meta" id="q-meta"></span></div>
+      <div class="table-wrap"><table id="qtable"></table></div>
+    </article>
+
+    <article class="card wide">
+      <div class="card-head"><h2>Recently finished</h2><span class="meta" id="h-meta"></span></div>
+      <div class="table-wrap"><table id="htable"></table></div>
+    </article>
+  </main>
+</div>
+
+<div id="tip" hidden role="status"></div>
+<script src="common.js"></script>
+<script src="downloads.js"></script>
+</body>
+</html>
