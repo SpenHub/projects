@@ -10,6 +10,7 @@ Note: this directory (`Homelab/`) lives inside a larger personal monorepo (`git@
 
 ## Structure
 
+- `devices.md` (personal devices, such as the Apple TV) lists hardware outside the server.
 - `unraid/docs/inventory.md` — the current source of truth for the server: host details, array/disk status, shares, and the docker container table. It carries a "Last synced" date at the top — update that date whenever the inventory content changes.
 - `unraid/docker/` — intended for docker-compose files / container configs (currently empty).
 - `unraid/backup/` — intended for backup configuration/scripts (currently empty).
