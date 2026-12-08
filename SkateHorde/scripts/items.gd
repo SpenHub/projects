@@ -1,6 +1,6 @@
 class_name Items
-## Stackable run items. tier 0 common, 1 uncommon, 2 legendary.
-const COLORS := [Color("f2f2f2"), Color("58d68d"), Color("ff5d5d")]
+## Stackable run items. tier 0 common, 1 uncommon, 2 legendary, 3 cursed (from idols only).
+const COLORS := [Color("f2f2f2"), Color("58d68d"), Color("ff5d5d"), Color("b184d9")]
 const LIST := [
 	{"id": "crit", "name": "Lucky Bolts", "desc": "+10% crit chance", "tier": 0},
 	{"id": "rate", "name": "Slick Bearings", "desc": "+15% fire rate", "tier": 0},
@@ -23,4 +23,35 @@ const LIST := [
 	{"id": "airjump", "name": "Pigeon Feather", "desc": "+1 jump in the air", "tier": 2},
 	{"id": "rocket", "name": "Bottle Rocket", "desc": "10% chance to fire a rocket for 3x damage", "tier": 2},
 	{"id": "spare", "name": "Spare Board", "desc": "Come back from death once", "tier": 2},
+	{"id": "shades", "name": "Scout Shades", "desc": "+20% damage to enemies above 90% health", "tier": 0},
+	{"id": "energy", "name": "Energy Drink", "desc": "+7% top speed", "tier": 0},
+	{"id": "burrito", "name": "Gas Station Burrito", "desc": "+25 max HP", "tier": 0},
+	{"id": "bully", "name": "Boss Sticker", "desc": "+20% boss damage", "tier": 0},
+	{"id": "key", "name": "Locker Key", "desc": "10% chance for a chest to be free", "tier": 0},
+	{"id": "laces", "name": "Golden Laces", "desc": "Earn $1 per 40 metres skated", "tier": 0},
+	{"id": "thorns", "name": "Studded Belt", "desc": "Getting hurt blasts nearby enemies", "tier": 0},
+	{"id": "elbow", "name": "Elbow Pads", "desc": "+20% damage to enemies within 10 metres", "tier": 0},
+	{"id": "nail", "name": "Rusty Nail", "desc": "10% chance for a hit to cause bleeding", "tier": 0},
+	{"id": "slush", "name": "Slushie", "desc": "8% chance for a hit to freeze an enemy", "tier": 0},
+	{"id": "wallet", "name": "Chain Wallet", "desc": "Getting hurt earns $5", "tier": 0},
+	{"id": "card", "name": "Shop Card", "desc": "+2.5% damage per chest opened this run", "tier": 1},
+	{"id": "scarf", "name": "Windbreaker", "desc": "+40% damage in the air", "tier": 1},
+	{"id": "turbo", "name": "Turbo Wheels", "desc": "Up to +30% fire rate the faster you go", "tier": 1, "unlock": {"total": "grind", "n": 120, "text": "Grind for 120 seconds"}},
+	{"id": "cracker", "name": "Firecrackers", "desc": "15% chance for a kill to launch a rocket", "tier": 1},
+	{"id": "photo", "name": "Team Photo", "desc": "+0.2% damage per kill, up to +60%", "tier": 1, "unlock": {"best": "kills", "n": 200, "text": "Defeat 200 enemies in one run"}},
+	{"id": "zen", "name": "Zen Garden", "desc": "Heal 3 HP per second in a manual", "tier": 1, "unlock": {"total": "gaps", "n": 15, "text": "Clear 15 gaps"}},
+	{"id": "goggles", "name": "Cracked Goggles", "desc": "Up to +60% damage the lower your HP", "tier": 1},
+	{"id": "protein", "name": "Protein Bar", "desc": "+0.5 max HP per kill, up to +100", "tier": 1},
+	{"id": "cherry", "name": "Cherry Bomb", "desc": "25% chance for a hit to explode", "tier": 2},
+	{"id": "bonk", "name": "Bonk Bat", "desc": "2% chance for a hit to do 20x damage", "tier": 2, "unlock": {"total": "kills", "n": 500, "text": "Defeat 500 enemies"}},
+	{"id": "guillotine", "name": "Paper Cutter", "desc": "Finish off enemies below 13% health (not bosses)", "tier": 2, "unlock": {"total": "bosses", "n": 3, "text": "Defeat 3 bosses"}},
+	{"id": "amp", "name": "Guitar Amp", "desc": "Every 8 seconds, blast everything nearby", "tier": 2},
+	{"id": "vacuum", "name": "Shop Vac", "desc": "Every 12 seconds, pull in all XP", "tier": 2},
+	{"id": "lamp", "name": "Lava Lamp", "desc": "On-hit effects get one extra try", "tier": 2, "unlock": {"total": "chests", "n": 40, "text": "Open 40 chests"}},
+	{"id": "stomp", "name": "Stompers", "desc": "Landing from a big air hits the ground hard", "tier": 2, "unlock": {"total": "airs", "n": 25, "text": "Do 25 bowl airs"}},
+	{"id": "glass", "name": "Glass Deck", "desc": "Double damage, half max HP", "tier": 2, "unlock": {"best": "combo", "n": 10000, "text": "Bank a 10000-point combo"}},
+	{"id": "truck", "name": "Bent Truck", "desc": "+60% damage, but balance is twice as hard", "tier": 3},
+	{"id": "cinder", "name": "Cinder Block", "desc": "+100 max HP, but 15% slower", "tier": 3},
+	{"id": "cat", "name": "Black Cat", "desc": "+100% luck, but 30% more enemies", "tier": 3},
+	{"id": "knee", "name": "Bad Knee", "desc": "Double XP, but bails hurt 3x", "tier": 3},
 ]

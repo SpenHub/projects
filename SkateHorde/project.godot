@@ -1,19 +1,31 @@
+; Engine configuration file.
+; It's best edited using the editor UI and not directly,
+; since the parameters that go here are not all obvious.
+;
+; Format:
+;   [section] ; section goes between []
+;   param=value ; assign values to parameters
+
 config_version=5
 
 [application]
+
 config/name="SkateHorde (working title)"
 run/main_scene="res://scenes/main.tscn"
 config/features=PackedStringArray("4.7")
 
 [autoload]
+
 Pad="*res://scripts/pad.gd"
 
 [display]
+
 window/size/viewport_width=1600
 window/size/viewport_height=900
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
 
 [physics]
+
 common/physics_ticks_per_second=120
 common/physics_interpolation=true
